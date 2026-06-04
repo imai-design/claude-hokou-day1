@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Claude補講 1日目 スケジュール</title>
+<style>
+  :root{
+    --ink:#2b2118; --sub:#7a6a58; --line:#ece3d8; --bg:#faf6f0; --paper:#fff;
+    --accent:#c8633e;        /* Claude コーラル */
+    --accent-soft:#fbeee6;
+    --code:#3b6ea5; --code-soft:#e9f1f9;
+    --cowork:#5a8a5a; --cowork-soft:#ecf5ec;
+    --learn:#b07d2b; --learn-soft:#f8f0df;
+    --rest:#8a7f9a; --rest-soft:#f1eef6;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .toolbar{
+    position:sticky; top:0; z-index:10;
+    background:rgba(250,246,240,.92); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line); padding:10px 16px;
+    display:flex; gap:10px; align-items:center;
+  }
+  .toolbar .t{font-weight:700; font-size:14px; color:var(--sub); margin-right:auto;}
+  button{
+    font:inherit; font-size:13px; font-weight:600; cursor:pointer;
+    border:1px solid var(--line); background:#fff; color:var(--ink);
+    padding:7px 14px; border-radius:8px; transition:.15s;
+  }
+  button:hover{border-color:var(--accent); color:var(--accent);}
+  button.primary{background:var(--accent); color:#fff; border-color:var(--accent);}
+  button.primary:hover{filter:brightness(1.06); color:#fff;}
+
+  .wrap{max-width:760px; margin:26px auto 80px; padding:0 18px;}
+
+  header.doc{text-align:center; margin-bottom:26px;}
+  .badge{
+    display:inline-block; background:var(--accent); color:#fff; font-weight:700;
+    font-size:12px; letter-spacing:.1em; padding:5px 14px; border-radius:999px;
+  }
+  h1{font-size:30px; margin:14px 0 6px; letter-spacing:.01em;}
+  .sub{color:var(--sub); font-size:14px;}
+  .legend{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:16px;}
+  .chip{font-size:12px; font-weight:700; padding:4px 12px; border-radius:999px;}
+  .chip.learn{background:var(--learn-soft); color:var(--learn);}
+  .chip.cowork{background:var(--cowork-soft); color:var(--cowork);}
+  .chip.code{background:var(--code-soft); color:var(--code);}
+  .chip.rest{background:var(--rest-soft); color:var(--rest);}
+
+  /* timeline */
+  .timeline{position:relative; margin-top:10px; padding-left:96px;}
+  .timeline::before{
+    content:""; position:absolute; left:78px; top:8px; bottom:8px;
+    width:2px; background:var(--line);
+  }
+  .slot{position:relative; margin-bottom:16px;}
+  .slot .time{
+    position:absolute; left:-96px; top:16px; width:74px; text-align:right;
+    font-size:13px; font-weight:700; color:var(--sub); line-height:1.35;
+  }
+  .slot .dot{
+    position:absolute; left:-22px; top:20px; width:14px; height:14px;
+    border-radius:50%; background:#fff; border:3px solid var(--accent); z-index:1;
+  }
+  .card{
+    background:var(--paper); border:1px solid var(--line); border-radius:14px;
+    padding:16px 18px; box-shadow:0 4px 16px rgba(43,33,24,.05);
+    border-left:5px solid var(--accent);
+  }
+  .card.learn{border-left-color:var(--learn);}  .card.learn .dot,
+  .slot.learn .dot{border-color:var(--learn);}
+  .card.cowork{border-left-color:var(--cowork);} .slot.cowork .dot{border-color:var(--cowork);}
+  .card.code{border-left-color:var(--code);}     .slot.code .dot{border-color:var(--code);}
+  .card.rest{border-left-color:var(--rest);}      .slot.rest .dot{border-color:var(--rest);}
+  .card h3{margin:0 0 4px; font-size:17px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .card p{margin:6px 0 0; font-size:14px; color:#48392c;}
+  .videos{margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;}
+  .vid{font-size:12px; font-weight:700; padding:3px 10px; border-radius:7px; background:var(--accent-soft); color:var(--accent);}
+  .vid.cowork{background:var(--cowork-soft); color:var(--cowork);}
+  .vid.code{background:var(--code-soft); color:var(--code);}
+  .vid.opt{background:#f3eee7; color:var(--sub); border:1px dashed #d8ccbc;}
+  .tag{font-size:11px; font-weight:700; padding:2px 9px; border-radius:6px;}
+  .tag.learn{background:var(--learn-soft); color:var(--learn);}
+  .tag.cowork{background:var(--cowork-soft); color:var(--cowork);}
+  .tag.code{background:var(--code-soft); color:var(--code);}
+  .tag.rest{background:var(--rest-soft); color:var(--rest);}
+  .note{font-size:12.5px; color:var(--sub); background:#f3eee7; border-radius:8px; padding:8px 12px; margin-top:10px;}
+  .lunch{
+    text-align:center; color:var(--sub); font-size:13px; font-weight:700;
+    background:#f3eee7; border-radius:999px; padding:6px 0; margin:6px 0 16px;
+    margin-left:-96px;
+  }
+  footer.doc{margin-top:30px; padding-top:16px; border-top:1px solid var(--line); text-align:center; font-size:12px; color:var(--sub);}
+
+  @media print{
+    body{background:#fff;}
+    .toolbar{display:none;}
+    .wrap{margin:0; max-width:none;}
+    .card{box-shadow:none;}
+    .slot{break-inside:avoid;}
+  }
+  @media (max-width:560px){
+    .timeline{padding-left:64px;}
+    .timeline::before{left:50px;}
+    .slot .time{left:-64px; width:46px; font-size:11.5px;}
+    .slot .dot{left:-18px;}
+    .lunch{margin-left:-64px;}
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <span class="t">📅 Claude補講 1日目 スケジュール</span>
+  <button onclick="window.print()" class="primary">🖨 印刷 / PDF保存</button>
+</div>
+
+<div class="wrap">
+  <header class="doc">
+    <span class="badge">CLAUDE 補講 ・ DAY 1</span>
+    <h1>補講 1日目</h1>
+    <div class="sub">9:00 スタート 〜 締め　／　はじめての Claude 〜 Cowork・Code 体験まで</div>
+    <div class="legend">
+      <span class="chip learn">座学・準備</span>
+      <span class="chip cowork">Cowork</span>
+      <span class="chip code">Code</span>
+      <span class="chip rest">休憩・自由</span>
+    </div>
+  </header>
+
+  <div class="timeline">
+
+    <!-- 1 -->
+    <div class="slot learn">
+      <div class="time">9:00<br>–10:30</div>
+      <div class="dot"></div>
+      <div class="card learn">
+        <h3>🙌 挨拶・座学 <span class="tag learn">座学</span></h3>
+        <p><strong>chat / Cowork / Code のちがい</strong>を理解する回。</p>
+        <p>裏で動いているもの（＝Claude本体）は<strong>同じ</strong>。違うのは<strong>想定される使い方</strong>。<br>
+        👉 コーディングするなら <strong>Code</strong>、しないなら <strong>Cowork</strong> でOK。</p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="slot learn">
+      <div class="time">10:30<br>–12:00</div>
+      <div class="dot"></div>
+      <div class="card learn">
+        <h3>🔑 アカウント作成・準備 <span class="tag learn">準備</span></h3>
+        <p>Anthropic アカウントを作成。<strong>Claudeアプリのインストール</strong>までここで済ませる。</p>
+        <div class="videos">
+          <span class="vid">動画 No.1</span>
+          <span class="vid">No.2</span>
+          <span class="vid">No.3</span>
+          <span style="font-size:12px;color:var(--sub);align-self:center;">を視聴</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lunch">🍱　お昼休み　12:00 – 13:00</div>
+
+    <!-- 3 -->
+    <div class="slot cowork">
+      <div class="time">13:00<br>–15:30</div>
+      <div class="dot"></div>
+      <div class="card cowork">
+        <h3>💼 Cowork 体験 <span class="tag cowork">Cowork</span></h3>
+        <p>Cowork を実際にさわってみる時間。</p>
+        <div class="videos">
+          <span class="vid cowork">動画 No.4</span>
+          <span class="vid cowork">No.5</span>
+          <span class="vid cowork">No.6</span>
+          <span class="vid opt">早い人は No.7・8 も</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="slot code">
+      <div class="time">15:30<br>–16:30</div>
+      <div class="dot"></div>
+      <div class="card code">
+        <h3>👨‍💻 Code 入門 <span class="tag code">Code</span></h3>
+        <p>Code を体験。<strong>git のインストール</strong>をして、<strong>オセロを作って</strong>みる。</p>
+        <div class="videos">
+          <span class="vid code">動画 No.1</span>
+          <span style="font-size:12px;color:var(--sub);align-self:center;">を視聴 → git導入 → オセロ作成</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="slot rest">
+      <div class="time">16:00<br>–17:30</div>
+      <div class="dot"></div>
+      <div class="card rest">
+        <h3>🌿 自由時間 <span class="tag rest">自由</span></h3>
+        <p>各自のペースで。質問・復習・続きの制作など自由に。</p>
+        <div class="note">※ Code（15:30–16:30）と一部かさなる時間です。<strong>早く終わった人から自由時間へ</strong>、という想定で組んでいます（運用が違えば調整します）。</div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="slot learn">
+      <div class="time">17:30<br>–</div>
+      <div class="dot"></div>
+      <div class="card learn">
+        <h3>🎬 まとめ・締め <span class="tag learn">クロージング</span></h3>
+        <p>1日目の補講のまとめ、振り返り、締め。</p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="doc">
+    Claude補講 1日目 ・ 2026-06-04 作成 ・ 「印刷 / PDF保存」でそのまま配布できます
+  </footer>
+</div>
+</body>
+</html>
